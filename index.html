@@ -455,21 +455,22 @@
     border-radius:18px;
   }
   .editorial-title {
-    top:25%;
+    top:41%;
     left:2%;
     width:96%;
     font-size:clamp(2rem,8.1vw,4.1rem);
     letter-spacing:-.06em;
   }
   .editorial-model {
-    height:83%;
-    max-width:72%;
-    left:51%;
+    height:58%;
+    max-width:none;
+    left:50%;
   }
   .editorial-copy {
     left:4%;
-    bottom:5.5%;
-    max-width:48%;
+    top:8%;
+    bottom:auto;
+    max-width:92%;
   }
   .editorial-mark { font-size:2rem; margin-bottom:10px; }
   .editorial-copy h2 { font-size:clamp(1rem,3.3vw,1.4rem); margin-bottom:9px; }
@@ -494,12 +495,11 @@
 @media (max-width:480px) {
   .hero-frame { min-height:560px; height:150vw; max-height:680px; }
   .editorial-title {
-    top:22%;
+    top:41%;
     font-size:8.2vw;
     letter-spacing:-.065em;
   }
-  .editorial-model { height:76%; max-width:90%; left:52%; }
-  .editorial-copy { max-width:55%; bottom:5%; left:4%; }
+  .editorial-model { height:57%; left:46.5%; }
   .editorial-copy h2 { font-size:1.05rem; }
   .editorial-copy p { font-size:.64rem; line-height:1.18; }
   .editorial-mark { font-size:1.8rem; margin-bottom:8px; }
@@ -519,6 +519,11 @@
     min-width:0;
     font-size:.62rem;
   }
+}
+@media (max-width:360px) {
+  .editorial-title { top:43%; }
+  .editorial-model { height:53%; }
+  .editorial-year { width:24%; }
 }
 
     
@@ -719,6 +724,11 @@ header.scrolled .brand-word{font-size:1.1rem}
 <section class="hero-poster hero-editorial" aria-label="KHAWAGA 2027 collection">
   <div class="hero-frame">
     <h1 class="editorial-title">KHAWAGA</h1>
+
+    <img class="editorial-model"
+         src="https://i.postimg.cc/zGr9MMH6/download.png"
+         alt="KHAWAGA model wearing the black heavyweight hoodie, standing in front of the wordmark"
+         decoding="async">
 
     <div class="editorial-copy">
       <div class="editorial-mark" aria-hidden="true">↻</div>
