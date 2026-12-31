@@ -914,7 +914,7 @@ header.scrolled .brand-word{font-size:1.1rem}
         window.addEventListener('click', function(e) { const wrapper = document.querySelector('.dropdown-wrapper'); if (wrapper && !wrapper.contains(e.target)) { document.getElementById('dropdown-menu').classList.remove('active'); } });
         function showToast(message) { let container = document.querySelector('.toast-container'); const toast = document.createElement('div'); toast.className = 'toast-message'; toast.innerText = message; container.appendChild(toast); void toast.offsetWidth; toast.classList.add('show'); setTimeout(() => { toast.classList.remove('show'); setTimeout(() => { toast.remove(); }, 400); }, 3000); }
         window.showToast = showToast;
-              const products = [
+const products = [
     {
         id: 13,
         name: "Hall Of Fame Hoodie",
@@ -936,9 +936,9 @@ header.scrolled .brand-word{font-size:1.1rem}
         price: 950,
         rating: 4.9,
         reviews: 256,
-        img: "https://i.postimg.cc/Hk34FqWY/8azl-banaat-hoodie.png",
+        img: "https://i.postimg.cc/BqhT42zd/8azl-banaat-hoodie.png",
         images: [
-            "https://i.postimg.cc/Hk34FqWY/8azl-banaat-hoodie.png",
+            "https://i.postimg.cc/BqhT42zd/8azl-banaat-hoodie.png",
             "https://i.postimg.cc/7PYxh17h/1st-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png",
             "https://i.postimg.cc/wqzx8YjF/2nd-model-pic-for-8azl-banat.png",
             "https://i.postimg.cc/gckYjyRw/3rd-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png"
@@ -974,7 +974,6 @@ header.scrolled .brand-word{font-size:1.1rem}
         ]
     }
 ];
-
         const saleDiscounts = {
             "hall of fame hoodie": 10,
             "8azl banat hoodie": 20,
