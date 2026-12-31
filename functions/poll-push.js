@@ -62,7 +62,7 @@ async function main() {
         data: {
           orderId,
           status: current,
-          url: "https://2elmalek2elmasry-sketch.github.io/The-Egyptian-King/"
+          url: "https://khawaga-eg.github.io/KHAWAGA/"
         },
         webpush: {
           notification: {
@@ -72,7 +72,7 @@ async function main() {
             renotify: true
           },
           fcmOptions: {
-            link: "https://2elmalek2elmasry-sketch.github.io/The-Egyptian-King/"
+            link: "https://khawaga-eg.github.io/KHAWAGA/"
           }
         }
       });
