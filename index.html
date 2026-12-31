@@ -914,12 +914,66 @@ header.scrolled .brand-word{font-size:1.1rem}
         window.addEventListener('click', function(e) { const wrapper = document.querySelector('.dropdown-wrapper'); if (wrapper && !wrapper.contains(e.target)) { document.getElementById('dropdown-menu').classList.remove('active'); } });
         function showToast(message) { let container = document.querySelector('.toast-container'); const toast = document.createElement('div'); toast.className = 'toast-message'; toast.innerText = message; container.appendChild(toast); void toast.offsetWidth; toast.classList.add('show'); setTimeout(() => { toast.classList.remove('show'); setTimeout(() => { toast.remove(); }, 400); }, 3000); }
         window.showToast = showToast;
-                const products = [
-            { id: 13, name: "Hall Of Fame Hoodie", price: 950, rating: 5.0, reviews: 456, img: "https://i.postimg.cc/zfQSvnr3/Add-a-subheading-(23).png", images: ["https://i.postimg.cc/zfQSvnr3/Add-a-subheading-(23).png"] },
-            { id: 14, name: "8azl banat Hoodie", price: 950, rating: 4.9, reviews: 256, img: "https://i.postimg.cc/jC0pqbGM/Untitled-design-(7).jpg", images: ["https://i.postimg.cc/jC0pqbGM/Untitled-design-(7).jpg"] },
-            { id: 15, name: "yomak 3asal Hoodie", price: 950, rating: 4.7, reviews: 416, img: "https://i.postimg.cc/MX2CZShs/Untitled-design-(6).jpg", images: ["https://i.postimg.cc/MX2CZShs/Untitled-design-(6).jpg"] },
-            { id: 16, name: "2om kalthoum Hoodie", price: 950, rating: 4.9, reviews: 456, img: "https://i.postimg.cc/XJnH4NNX/Add-a-subheading-(21).png", images: ["https://i.postimg.cc/XJnH4NNX/Add-a-subheading-(21).png"] }
-        ];
+              const products = [
+    {
+        id: 13,
+        name: "Hall Of Fame Hoodie",
+        price: 950,
+        rating: 5.0,
+        reviews: 456,
+        img: "https://i.postimg.cc/RvL1pkLJ/Hall-Of-Fame-Hoodie.png",
+        images: [
+            "https://i.postimg.cc/RvL1pkLJ/Hall-Of-Fame-Hoodie.png",
+            "https://i.postimg.cc/2kxkC9qD/1st-model-pic-for-el-sfyncs-hall-of-fame.png",
+            "https://i.postimg.cc/TdcdTNKZ/2nd-model-pic-for-hall-of-fame.png",
+            "https://i.postimg.cc/gzKzGtwP/3rd-model-pic-for-el-sfyncs-hall-of-fame.png",
+            "https://i.postimg.cc/FFs9zbc7/4th-model-pic-for-kayro-el-gedyda-hall-of-fame-el-sfyncs-radio-3ala-el-ba7r-7aflet-share3.png"
+        ]
+    },
+    {
+        id: 14,
+        name: "8azl banat Hoodie",
+        price: 950,
+        rating: 4.9,
+        reviews: 256,
+        img: "https://i.postimg.cc/Hk34FqWY/8azl-banaat-hoodie.png",
+        images: [
+            "https://i.postimg.cc/Hk34FqWY/8azl-banaat-hoodie.png",
+            "https://i.postimg.cc/7PYxh17h/1st-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png",
+            "https://i.postimg.cc/wqzx8YjF/2nd-model-pic-for-8azl-banat.png",
+            "https://i.postimg.cc/gckYjyRw/3rd-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png"
+        ]
+    },
+    {
+        id: 15,
+        name: "yomak 3asal Hoodie",
+        price: 950,
+        rating: 4.7,
+        reviews: 416,
+        img: "https://i.postimg.cc/7xB3wSc4/yomak-3asal-hoodie.png",
+        images: [
+            "https://i.postimg.cc/7xB3wSc4/yomak-3asal-hoodie.png",
+            "https://i.postimg.cc/7PYxh17h/1st-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png",
+            "https://i.postimg.cc/0kv5R1yV/2nd-model-pic-for-yomak-3asal.png",
+            "https://i.postimg.cc/gckYjyRw/3rd-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png"
+        ]
+    },
+    {
+        id: 16,
+        name: "2om kalthoum Hoodie",
+        price: 950,
+        rating: 4.9,
+        reviews: 456,
+        img: "https://i.postimg.cc/SmfL1BfW/2om-kalthoum-Hoodieimage.png",
+        images: [
+            "https://i.postimg.cc/SmfL1BfW/2om-kalthoum-Hoodieimage.png",
+            "https://i.postimg.cc/7PYxh17h/1st-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png",
+            "https://i.postimg.cc/hD0DKZXw/2nd-model-pic-for-2om-kalthoum.png",
+            "https://i.postimg.cc/gckYjyRw/3rd-model-pic-for-2om-kalthoum-8azl-banaat-yomak-3asal-sou2-el-8alaba-hoodies.png",
+            "https://i.postimg.cc/FFs9zbc7/4th-model-pic-for-kayro-el-gedyda-hall-of-fame-el-sfyncs-radio-3ala-el-ba7r-7aflet-share3.png"
+        ]
+    }
+];
 
         const saleDiscounts = {
             "hall of fame hoodie": 10,
