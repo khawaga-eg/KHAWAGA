@@ -17,7 +17,7 @@ self.addEventListener("notificationclick", event => {
   event.notification.close();
   const target = event.notification.data && event.notification.data.url
     ? event.notification.data.url
-    : "https://2elmalek2elmasry-sketch.github.io/The-Egyptian-King/";
+    : "https://khawaga-eg.github.io/KHAWAGA/";
   event.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(windowClients => {
     for (const client of windowClients) {
       if ("focus" in client) {
