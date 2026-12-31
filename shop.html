@@ -94,6 +94,12 @@ pre, code { white-space:pre-wrap; word-break:break-word; }
         .filter-link { color:var(--text-muted); font-size:0.85rem; font-weight:600; letter-spacing:1px; text-transform:uppercase; transition:all 0.3s ease; padding:2px 0; display:block; }
         .filter-link:hover { color:var(--accent); padding-left:5px; }
         .sidebar-block { margin-top:2.5rem; }
+        .sidebar-products { margin-top:2rem; display:flex; flex-direction:column; gap:1.1rem; }
+        .sidebar-product { display:grid; grid-template-columns:68px minmax(0,1fr); gap:.7rem; align-items:center; cursor:pointer; padding-bottom:.8rem; border-bottom:1px solid var(--border); }
+        .sidebar-product img { width:68px; height:78px; object-fit:contain; background:var(--bg-alt); border-radius:3px; }
+        .sidebar-product strong { display:block; font-size:.68rem; line-height:1.35; text-transform:uppercase; letter-spacing:.02em; }
+        .sidebar-product span { display:block; margin-top:.25rem; font-size:.68rem; font-weight:700; color:var(--text-muted); }
+        .sidebar-product:hover strong { color:var(--accent); }
         .size-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; }
         .size-btn { padding:0.6rem; border:1px solid var(--border); background:#fff; cursor:pointer; font-weight:700; font-size:0.75rem; transition:all 0.2s; border-radius:2px; }
         .size-btn:hover { border-color:var(--text-main); }
@@ -139,7 +145,7 @@ pre, code { white-space:pre-wrap; word-break:break-word; }
         .footer-bottom { border-top:1px solid #1c1c1c; padding-top:2rem; text-align:center; color:#666; font-size:0.78rem; }
         .back-to-top { position:fixed; bottom:2rem; right:2rem; width:48px; height:48px; background:#0a0a0a; color:#fff; border:none; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1.2rem; opacity:0; visibility:hidden; transition:all 0.3s; z-index:90; }
         .back-to-top.visible { opacity:1; visibility:visible; }
-        @media (max-width:1024px) { .shop-layout { grid-template-columns:1fr; } .sidebar { position:static; border-right:none; border-bottom:1px solid var(--border); padding-bottom:2rem; } .filter-list { flex-direction:row; flex-wrap:wrap; gap:1rem; } .sidebar-block { display:none; } .product-grid { grid-template-columns:repeat(3,1fr); } .footer-grid { grid-template-columns:1fr 1fr; } }
+        @media (max-width:1024px) { .shop-layout { grid-template-columns:1fr; } .sidebar { position:static; border-right:none; border-bottom:1px solid var(--border); padding-bottom:2rem; } .filter-list { flex-direction:row; flex-wrap:wrap; gap:1rem; } .sidebar-block, .sidebar-products { display:none; } .product-grid { grid-template-columns:repeat(3,1fr); } .footer-grid { grid-template-columns:1fr 1fr; } }
         @media (max-width:768px) { .product-grid { grid-template-columns:repeat(2,1fr); } .shop-hero { padding:4rem 1.5rem 3.5rem; } }
         @media (max-width:480px) { .product-grid { grid-template-columns:1fr; } }
     </style>
@@ -229,6 +235,7 @@ body>header.scrolled .brand-word{font-size:1.05rem}
                     <button class="size-btn">S</button><button class="size-btn active">M</button><button class="size-btn">L</button><button class="size-btn">XL</button><button class="size-btn">XXL</button><button class="size-btn">3XL</button>
                 </div>
             </div>
+            <div class="sidebar-products" id="sidebar-products" aria-label="Featured products"></div>
         </aside>
         <main>
             <div class="toolbar">
@@ -385,6 +392,14 @@ body>header.scrolled .brand-word{font-size:1.05rem}
 
             const grid = document.getElementById('shop-grid');
             document.getElementById('product-count').innerText = `${filtered.length} product${filtered.length > 1 ? 's' : ''}`;
+
+            const sidebarProducts = document.getElementById('sidebar-products');
+            if (sidebarProducts) sidebarProducts.innerHTML = filtered.slice(0, 6).map(p => `
+                <div class="sidebar-product" onclick="viewProduct(${p.id})">
+                    <img src="${p.img}" alt="${p.name}" loading="lazy">
+                    <div><strong>${p.name}</strong><span>E£${p.price}.00 EGP</span></div>
+                </div>
+            `).join('');
 
             grid.innerHTML = filtered.map(p => `
                 <div class="product-card" onclick="viewProduct(${p.id})">
