@@ -83,8 +83,8 @@ pre, code { white-space:pre-wrap; word-break:break-word; }
         .shop-hero h1 { font-family:var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 6vw, 4.5rem); letter-spacing: -0.02em; text-transform: uppercase; margin-bottom: 1rem; }
         .shop-hero p { color: #aaa; letter-spacing: 3px; text-transform: uppercase; font-size: 0.8rem; }
 
-        .shop-layout { display:grid; grid-template-columns:240px 1fr; gap:3rem; max-width:1500px; margin:0 auto; padding:4rem clamp(1.2rem,5vw,3.5rem); }
-        .sidebar { border-right:1px solid var(--border); padding-right:2rem; position:sticky; top:100px; height:fit-content; }
+        .shop-layout { display:grid; grid-template-columns:240px minmax(0,1fr); column-gap:3rem; row-gap:2.5rem; max-width:1500px; margin:0 auto; padding:4rem clamp(1.2rem,5vw,3.5rem); align-items:start; }
+        .sidebar { border-right:1px solid var(--border); padding-right:2rem; position:static; height:fit-content; grid-column:1; grid-row:1; }
         .sidebar h3 { font-family:var(--font-display); font-weight:700; font-size:0.9rem; letter-spacing:-0.02em; text-transform:uppercase; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--border); }
         .filter-list { list-style:none; display:flex; flex-direction:column; gap:0.8rem; }
         .filter-btn { background:none; border:none; text-align:left; cursor:pointer; color:var(--text-muted); font-size:0.85rem; font-weight:600; letter-spacing:1px; text-transform:uppercase; transition:all 0.3s ease; padding:2px 0; }
@@ -109,7 +109,9 @@ pre, code { white-space:pre-wrap; word-break:break-word; }
         .toolbar-left p { font-size:0.85rem; color:var(--text-muted); letter-spacing:1px; }
         .sort-dropdown { padding:0.6rem 1rem; border:1px solid var(--border); background:#fff; font-size:0.8rem; font-weight:600; cursor:pointer; outline:none; border-radius:2px; }
 
-        .product-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap:2.5rem 1.5rem; }
+        .product-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem 1.5rem; }
+        #shop-grid { grid-column:2; grid-row:1; }
+        #shop-grid-continuation { grid-column:1 / -1; grid-row:2; grid-template-columns:repeat(4,minmax(0,1fr)); }
         .product-card { display:flex; flex-direction:column; cursor:pointer; position:relative; }
         .product-img-wrapper { position:relative; width:100%; aspect-ratio:1/1.2; background:var(--bg-alt); border-radius:4px; overflow:hidden; margin-bottom:1rem; }
         .product-img-wrapper img { width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease; }
@@ -145,9 +147,9 @@ pre, code { white-space:pre-wrap; word-break:break-word; }
         .footer-bottom { border-top:1px solid #1c1c1c; padding-top:2rem; text-align:center; color:#666; font-size:0.78rem; }
         .back-to-top { position:fixed; bottom:2rem; right:2rem; width:48px; height:48px; background:#0a0a0a; color:#fff; border:none; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1.2rem; opacity:0; visibility:hidden; transition:all 0.3s; z-index:90; }
         .back-to-top.visible { opacity:1; visibility:visible; }
-        @media (max-width:1024px) { .shop-layout { grid-template-columns:1fr; } .sidebar { position:static; border-right:none; border-bottom:1px solid var(--border); padding-bottom:2rem; } .filter-list { flex-direction:row; flex-wrap:wrap; gap:1rem; } .sidebar-block, .sidebar-products { display:none; } .product-grid { grid-template-columns:repeat(3,1fr); } .footer-grid { grid-template-columns:1fr 1fr; } }
-        @media (max-width:768px) { .product-grid { grid-template-columns:repeat(2,1fr); } .shop-hero { padding:4rem 1.5rem 3.5rem; } }
-        @media (max-width:480px) { .product-grid { grid-template-columns:1fr; } }
+        @media (max-width:1024px) { .shop-layout { grid-template-columns:1fr; } .sidebar { position:static; grid-column:1; grid-row:auto; border-right:none; border-bottom:1px solid var(--border); padding-bottom:2rem; } main { grid-column:1; } #shop-grid, #shop-grid-continuation { grid-column:1; grid-row:auto; grid-template-columns:repeat(3,minmax(0,1fr)); } .filter-list { flex-direction:row; flex-wrap:wrap; gap:1rem; } .sidebar-block { display:none; } .footer-grid { grid-template-columns:1fr 1fr; } }
+        @media (max-width:768px) { #shop-grid, #shop-grid-continuation { grid-template-columns:repeat(2,minmax(0,1fr)); } .shop-hero { padding:4rem 1.5rem 3.5rem; } }
+        @media (max-width:480px) { #shop-grid, #shop-grid-continuation { grid-template-columns:1fr; } }
     </style>
 <style id="tek-footer-styles">
 .tek-footer{background:#08080b;color:#f4f3f7;padding:54px clamp(16px,4vw,54px) 22px;margin-top:0;font-family:inherit}
@@ -235,7 +237,6 @@ body>header.scrolled .brand-word{font-size:1.05rem}
                     <button class="size-btn">S</button><button class="size-btn active">M</button><button class="size-btn">L</button><button class="size-btn">XL</button><button class="size-btn">XXL</button><button class="size-btn">3XL</button>
                 </div>
             </div>
-            <div class="sidebar-products" id="sidebar-products" aria-label="Featured products"></div>
         </aside>
         <main>
             <div class="toolbar">
@@ -251,6 +252,7 @@ body>header.scrolled .brand-word{font-size:1.05rem}
             </div>
             <div class="product-grid" id="shop-grid"></div>
         </main>
+        <div class="product-grid" id="shop-grid-continuation" aria-label="More products"></div>
     </div>
 
     <footer class="tek-footer" id="site-footer">
@@ -391,36 +393,22 @@ body>header.scrolled .brand-word{font-size:1.05rem}
             else if (currentSort === 'rating') { filtered.sort((a, b) => b.rating - a.rating); }
 
             const grid = document.getElementById('shop-grid');
+            const continuation = document.getElementById('shop-grid-continuation');
             document.getElementById('product-count').innerText = `${filtered.length} product${filtered.length > 1 ? 's' : ''}`;
 
-            const sidebarProducts = document.getElementById('sidebar-products');
-            if (sidebarProducts) sidebarProducts.innerHTML = filtered.slice(0, 6).map(p => `
-                <div class="sidebar-product" onclick="viewProduct(${p.id})">
-                    <img src="${p.img}" alt="${p.name}" loading="lazy">
-                    <div><strong>${p.name}</strong><span>E£${p.price}.00 EGP</span></div>
-                </div>
-            `).join('');
-
-            grid.innerHTML = filtered.map(p => `
-                <div class="product-card" onclick="viewProduct(${p.id})">
-                    <div class="product-img-wrapper">
-                        <div class="product-badges">
-                            ${p.badge === 'new' ? '<span class="badge new">New</span>' : ''}
-                            ${p.badge === 'bestseller' ? '<span class="badge bestseller">Bestseller</span>' : ''}
-                            ${p.badge === 'hot' ? '<span class="badge hot">Hot</span>' : ''}
-                            ${p.discountPercent ? `<span class="badge sale">-${p.discountPercent}% OFF</span>` : ''}
-                        </div>
-                        <img src="${p.img}" alt="${p.name}" loading="lazy">
-                        <button class="quick-add" onclick="event.stopPropagation(); viewProduct(${p.id});">QUICK VIEW</button>
-                    </div>
-                    <div class="product-info">
-                        <div class="star-rating">${getStars(p.rating)} <span>(${p.reviews})</span></div>
-                        <p class="brand-name">KHAWAGA</p>
-                        <h3 class="product-title">${p.name}</h3>
-                        <p class="product-price">${p.discountPercent ? `<span class="old-price">E£${p.originalPrice}.00</span><span class="sale-price">E£${p.price}.00 EGP</span>` : `E£${p.price}.00 EGP`}</p>
-                    </div>
-                </div>
-            `).join('');
+            const cardHTML = p => '<div class="product-card" onclick="viewProduct(' + p.id + ')">' +
+                '<div class="product-img-wrapper"><div class="product-badges">' +
+                (p.badge === 'new' ? '<span class="badge new">New</span>' : '') +
+                (p.badge === 'bestseller' ? '<span class="badge bestseller">Bestseller</span>' : '') +
+                (p.badge === 'hot' ? '<span class="badge hot">Hot</span>' : '') +
+                (p.discountPercent ? '<span class="badge sale">-' + p.discountPercent + '% OFF</span>' : '') +
+                '</div><img src="' + p.img + '" alt="' + p.name + '" loading="lazy">' +
+                '<button class="quick-add" onclick="event.stopPropagation(); viewProduct(' + p.id + ');">QUICK VIEW</button></div>' +
+                '<div class="product-info"><div class="star-rating">' + getStars(p.rating) + ' <span>(' + p.reviews + ')</span></div>' +
+                '<p class="brand-name">KHAWAGA</p><h3 class="product-title">' + p.name + '</h3>' +
+                '<p class="product-price">' + (p.discountPercent ? '<span class="old-price">E£' + p.originalPrice + '.00</span><span class="sale-price">E£' + p.price + '.00 EGP</span>' : 'E£' + p.price + '.00 EGP') + '</p></div></div>';
+            grid.innerHTML = filtered.slice(0, 3).map(cardHTML).join('');
+            continuation.innerHTML = filtered.slice(3).map(cardHTML).join('');
         }
 
         function viewProduct(id) {
