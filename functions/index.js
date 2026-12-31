@@ -37,7 +37,7 @@ async function sendToSubscriptions(order, title, body) {
     data: {
       orderId: String(order.orderId),
       status: cleanStatus(order.status),
-      url: "https://2elmalek2elmasry-sketch.github.io/The-Egyptian-King/"
+      url: "https://khawaga-eg.github.io/KHAWAGA/"
     },
     webpush: {
       notification: {
@@ -47,7 +47,7 @@ async function sendToSubscriptions(order, title, body) {
         renotify: true
       },
       fcmOptions: {
-        link: "https://2elmalek2elmasry-sketch.github.io/The-Egyptian-King/"
+        link: "https://khawaga-eg.github.io/KHAWAGA/"
       }
     }
   });
