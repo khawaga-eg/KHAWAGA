@@ -1,38 +1,31 @@
 {
-  "name": "KHAWAGA — OFFICIAL SITE
-  "short_name": "EGYPTIAN KING",
-  "description": "Premium 500 GSM heavyweight fleece hoodies and streetwear. Designed in Cairo, built for royalty.",
-  "start_url": "/",
+  "name": "KHAWAGA — OFFICIAL SITE",
+  "short_name": "KHAWAGA",
+  "description": "Official KHAWAGA streetwear store.",
+  "start_url": "/KHAWAGA/",
   "display": "standalone",
   "background_color": "#0a0a0c",
   "theme_color": "#0a0a0c",
   "orientation": "portrait-primary",
-  "categories": ["shopping", "lifestyle", "fashion"],
+  "categories": [
+    "shopping",
+    "lifestyle",
+    "fashion"
+  ],
   "lang": "en",
   "dir": "ltr",
   "icons": [
     {
-      "src": "/assets/android-chrome-192x192.png",
-      "sizes": "192x192",
+      "src": "https://i.postimg.cc/hjdz0QcV/khawaga-logo-no-bg.png",
+      "sizes": "any",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/android-chrome-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/assets/android-chrome-512x512.png",
-      "sizes": "512x512",
+      "src": "https://i.postimg.cc/hjdz0QcV/khawaga-logo-no-bg.png",
+      "sizes": "any",
       "type": "image/png",
       "purpose": "maskable"
-    },
-    {
-      "src": "/assets/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png"
     }
   ]
 }
