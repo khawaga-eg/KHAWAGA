@@ -1114,6 +1114,16 @@ const products = [
         .bf-announcement a:hover span { transform:translate(2px,-2px); }
         @media (max-width:560px) { .bf-announcement { min-height:88px; padding:12px 12px; gap:5px; } .bf-kicker { font-size:8px; letter-spacing:2px; } .bf-announcement strong { font-size:15px; letter-spacing:1.5px; } .bf-copy { font-size:10px; } .bf-announcement a { font-size:9px; } }
 </style>
+
+<style>
+/* Keep the homepage model crisp and free of blur effects. */
+.hero-frame .editorial-model {
+  filter: none !important;
+  -webkit-filter: none !important;
+  opacity: 1 !important;
+  image-rendering: auto !important;
+}
+</style>
     <script>
         function checkAndRenderOrderReceipt() {
             const urlParams = new URLSearchParams(window.location.search);
