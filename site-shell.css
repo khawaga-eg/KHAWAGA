@@ -29,3 +29,7 @@ body>header#main-header.scrolled{padding:.85rem clamp(1.2rem,5vw,3.5rem)}
 .delivery-truck svg{display:block;width:32px;height:32px;max-width:none}
 .modal-close svg{display:block;width:19px;height:19px;max-width:none}
 .mark svg{display:block;width:29px;height:29px;max-width:none}
+
+/* Render rating symbols as vectors consistently on desktop and mobile. */
+.rating-star{display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex:0 0 1em}
+.testimonial-stars .rating-star{width:15px;height:15px}
