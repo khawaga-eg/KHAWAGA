@@ -162,8 +162,22 @@ body{padding-top:100px}
 .logo.scrolled img{transform:scale(.846)}
 body{padding-top:0!important}
 </style>
+<link rel="stylesheet" href="site-shell.css?v=1">
 </head>
 <body>
+<header id="main-header">
+  <div class="nav-left"></div>
+  <a href="index.html" class="brand-logo" aria-label="KHAWAGA home"><span class="brand-word">KHAWAGA</span></a>
+  <div class="nav-actions">
+    <a href="cart.html" class="icon-btn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count" id="nav-cart-count">0</span></a>
+    <div class="dropdown-wrapper"><button class="menu-toggle-btn" onclick="toggleDropdown()" aria-label="Toggle navigation menu">☰</button>
+      <div class="dropdown-menu" id="dropdown-menu">
+        <div class="dropdown-section"><div class="dropdown-title">Navigation</div><ul class="dropdown-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop All</a></li><li><a href="hoodies.html">Hoodies</a></li><li><a href="pants.html">Pants</a></li><li><a href="track.html">Track Order</a></li></ul></div>
+        <div class="dropdown-section"><div class="dropdown-title">Support</div><ul class="dropdown-links"><li><a href="terms.html">Shipping Info</a></li><li><a href="terms.html">Returns</a></li></ul></div>
+      </div>
+    </div>
+  </div>
+</header>
   <a href="index.html" class="logo">
     <img src="https://i.postimg.cc/hjdz0QcV/khawaga-logo-no-bg.png" alt="KHAWAGA">
   </a>
@@ -223,6 +237,7 @@ body{padding-top:0!important}
 <script src="newsletter.js"></script>
 <script>(function(){const logo=document.querySelector('.logo');if(!logo)return;const update=()=>logo.classList.toggle('scrolled',window.scrollY>50);update();window.addEventListener('scroll',update,{passive:true});})();</script>
 <script>(function(){const h=document.querySelector('.logo');if(!h)return;const spacer=document.createElement('div');spacer.setAttribute('aria-hidden','true');spacer.style.height=h.getBoundingClientRect().height+'px';spacer.style.pointerEvents='none';h.parentNode.insertBefore(spacer,h);let start=spacer.getBoundingClientRect().top+window.scrollY;const update=()=>{const active=window.scrollY>=start;h.classList.toggle('tek-fixed-visible',active);h.classList.toggle('scrolled',active&&window.scrollY>start+50)};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',()=>{start=spacer.getBoundingClientRect().top+window.scrollY;spacer.style.height=h.getBoundingClientRect().height+'px';update()},{passive:true})})();</script>
+<script>function toggleDropdown(){const m=document.getElementById('dropdown-menu');if(m)m.classList.toggle('active')}function updateCartCount(){try{const c=JSON.parse(localStorage.getItem('kingCart'))||[];const e=document.getElementById('nav-cart-count');if(e)e.textContent=c.reduce((s,i)=>s+(i.qty||1),0)}catch(e){}}document.addEventListener('DOMContentLoaded',updateCartCount);document.addEventListener('click',e=>{const m=document.getElementById('dropdown-menu');if(m&&!e.target.closest('.dropdown-wrapper'))m.classList.remove('active')});</script>
 </body>
 </html>
 
