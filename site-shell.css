@@ -1,0 +1,23 @@
+/* KHAWAGA shared shop header — aligned with shop.html */
+:root{--font-body:'Manrope',Arial,sans-serif;--font-display:'Space Grotesk','Manrope',Arial,sans-serif}
+body>header#main-header{background:rgba(255,255,255,.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border,#e8e6e1);padding:1.1rem clamp(1.2rem,5vw,3.5rem);position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;transition:padding .3s ease}
+body>header#main-header.scrolled{padding:.85rem clamp(1.2rem,5vw,3.5rem)}
+#main-header .nav-left{flex:1}
+#main-header .brand-logo{flex:0 0 auto;text-decoration:none;display:flex;justify-content:center;align-items:center}
+#main-header .brand-word{font-family:var(--font-display);font-weight:700;font-size:1.45rem;letter-spacing:.18em;line-height:1;color:var(--text-main,#0a0a0a);transition:font-size .28s ease}
+#main-header.scrolled .brand-word{font-size:1.1rem}
+#main-header .nav-actions{flex:1;display:flex;gap:1.5rem;align-items:center;position:relative;justify-content:flex-end}
+#main-header .icon-btn{background:none;border:0;cursor:pointer;color:#0a0a0a;position:relative;text-decoration:none;display:flex;align-items:center}
+#main-header .icon-btn svg{width:22px;height:22px;stroke:#0a0a0a;stroke-width:1.5;fill:none}
+#main-header .cart-count{position:absolute;top:-6px;right:-10px;background:var(--accent,#bfa15f);color:#fff;font-size:.6rem;font-weight:800;min-width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#main-header .dropdown-wrapper{position:relative}
+#main-header .menu-toggle-btn{background:none;border:0;font-size:1.4rem;cursor:pointer;color:var(--text-main,#0a0a0a);display:flex;align-items:center;padding:.25rem}
+#main-header .dropdown-menu{position:absolute;top:calc(100% + 18px);right:0;width:340px;max-width:calc(100vw - 2rem);background:#0a0a0a;color:#fff;border-radius:4px;padding:1.75rem;display:none;flex-direction:column;gap:1.5rem;box-shadow:0 25px 60px rgba(0,0,0,.4);border:1px solid #222;z-index:1000}
+#main-header .dropdown-menu.active{display:flex}
+#main-header .dropdown-section{border-bottom:1px solid #1c1c1c;padding-bottom:1.25rem}
+#main-header .dropdown-section:last-child{border-bottom:0;padding-bottom:0}
+#main-header .dropdown-title{font-family:var(--font-display);font-size:.7rem;font-weight:700;color:var(--accent,#bfa15f);letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem}
+#main-header .dropdown-links{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+#main-header .dropdown-links a{color:#fff;text-decoration:none;font-size:.82rem;font-weight:500;text-transform:uppercase;letter-spacing:1.2px}
+#main-header .dropdown-links a:hover{color:var(--accent,#bfa15f)}
+@media(max-width:600px){body>header#main-header{padding:1rem 1.1rem}#main-header .nav-actions{gap:1.1rem}#main-header .brand-word{font-size:1.15rem}#main-header.scrolled .brand-word{font-size:1rem}}
