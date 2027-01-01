@@ -163,26 +163,22 @@ body>header.tek-fixed-visible{visibility:visible!important}
 body>header img{transform:scale(1);transform-origin:center;transition:transform .35s cubic-bezier(.22,.61,.36,1),height .35s cubic-bezier(.22,.61,.36,1),max-height .35s cubic-bezier(.22,.61,.36,1)}
 body>header.scrolled img{transform:scale(.846)}
 </style>
+<link rel="stylesheet" href="site-shell.css?v=1">
 </head>
 <body>
     <header id="main-header">
-        <div class="nav-left"></div>
-        <a href="index.html" class="brand-logo">
-            <img src="https://i.postimg.cc/hjdz0QcV/khawaga-logo-no-bg.png" alt="KHAWAGA" class="logo-img">
-        </a>
-        <div class="nav-actions">
-            <a href="cart.html" class="icon-btn" aria-label="Cart">
-                <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                <span class="cart-count" id="nav-cart-count">0</span>
-            </a>
-            <div class="dropdown-wrapper">
-                <button class="menu-toggle-btn" onclick="toggleDropdown()">☰</button>
-                <div class="dropdown-menu" id="dropdown-menu">
-                    <div class="dropdown-section"><div class="dropdown-title">Navigation</div><ul class="dropdown-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop All</a></li></ul></div>
-                </div>
-            </div>
-        </div>
-    </header>
+  <div class="nav-left"></div>
+  <a href="index.html" class="brand-logo" aria-label="KHAWAGA home"><span class="brand-word">KHAWAGA</span></a>
+  <div class="nav-actions">
+    <a href="cart.html" class="icon-btn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count" id="nav-cart-count">0</span></a>
+    <div class="dropdown-wrapper"><button class="menu-toggle-btn" onclick="toggleDropdown()" aria-label="Toggle navigation menu">☰</button>
+      <div class="dropdown-menu" id="dropdown-menu">
+        <div class="dropdown-section"><div class="dropdown-title">Navigation</div><ul class="dropdown-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop All</a></li><li><a href="hoodies.html">Hoodies</a></li><li><a href="pants.html">Pants</a></li><li><a href="track.html">Track Order</a></li></ul></div>
+        <div class="dropdown-section"><div class="dropdown-title">Support</div><ul class="dropdown-links"><li><a href="terms.html">Shipping Info</a></li><li><a href="terms.html">Returns</a></li></ul></div>
+      </div>
+    </div>
+  </div>
+</header>
 
     <!-- Back to Shop Arrow -->
     <div class="back-arrow-container">
