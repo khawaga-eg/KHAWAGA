@@ -145,53 +145,23 @@ body>header.tek-fixed-visible{visibility:visible!important}
 body>header img{transform:scale(1);transform-origin:center;transition:transform .35s cubic-bezier(.22,.61,.36,1),height .35s cubic-bezier(.22,.61,.36,1),max-height .35s cubic-bezier(.22,.61,.36,1)}
 body>header.scrolled img{transform:scale(.846)}
 </style>
+<link rel="stylesheet" href="site-shell.css?v=1">
 </head>
 <body>
     <div class="toast-container"></div>
     <header id="main-header">
-        <div class="nav-left"></div>
-        <a href="index.html" class="brand-logo">
-            <img src="https://i.postimg.cc/hjdz0QcV/khawaga-logo-no-bg.png" alt="KHAWAGA" class="logo-img">
-        </a>
-        <div class="nav-actions">
-            <a href="cart.html" class="icon-btn" aria-label="Cart">
-                <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                <span class="cart-count" id="nav-cart-count">0</span>
-            </a>
-            <div class="dropdown-wrapper">
-                <button class="menu-toggle-btn" onclick="toggleDropdown()" aria-label="Toggle navigation menu">☰</button>
-                <div class="dropdown-menu" id="dropdown-menu">
-                    <div class="dropdown-section">
-                        <div class="dropdown-title">Navigation</div>
-                        <ul class="dropdown-links">
-                            <li><a href="index.html">Home</a></li>
-                            <li><a href="shop.html">Shop All</a></li>
-                            <li><a href="track.html">Track Order</a></li>
-                            <li><a href="terms.html">Terms & Policies</a></li>
-                        </ul>
-                    </div>
-                    <div class="dropdown-section">
-                        <div class="dropdown-title">Support</div>
-                        <ul class="dropdown-links">
-                            <li><a href="shop.html">Shipping Info</a></li>
-                            <li><a href="shop.html">Returns & Exchanges</a></li>
-                            <li><a href="shop.html">FAQ</a></li>
-                            <li><a href="shop.html">Size Guide</a></li>
-                        </ul>
-                    </div>
-                    <div class="dropdown-section">
-                        <div class="dropdown-title">KHAWAGA</div>
-                        <p class="dropdown-text">Redefining luxury streetwear through historical grandeur and high-grade textile engineering.</p>
-                        <ul class="dropdown-links">
-                            <li><a href="https://www.instagram.com/khawaga.co.eg/">Instagram</a></li>
-                            <li><a href="https://www.facebook.com/khawaga.co.eg/">Facebook</a></li>
-                            <li><a href="https://www.threads.com/khawaga.co.eg/">Threads</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
+  <div class="nav-left"></div>
+  <a href="index.html" class="brand-logo" aria-label="KHAWAGA home"><span class="brand-word">KHAWAGA</span></a>
+  <div class="nav-actions">
+    <a href="cart.html" class="icon-btn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count" id="nav-cart-count">0</span></a>
+    <div class="dropdown-wrapper"><button class="menu-toggle-btn" onclick="toggleDropdown()" aria-label="Toggle navigation menu">☰</button>
+      <div class="dropdown-menu" id="dropdown-menu">
+        <div class="dropdown-section"><div class="dropdown-title">Navigation</div><ul class="dropdown-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop All</a></li><li><a href="hoodies.html">Hoodies</a></li><li><a href="pants.html">Pants</a></li><li><a href="track.html">Track Order</a></li></ul></div>
+        <div class="dropdown-section"><div class="dropdown-title">Support</div><ul class="dropdown-links"><li><a href="terms.html">Shipping Info</a></li><li><a href="terms.html">Returns</a></li></ul></div>
+      </div>
+    </div>
+  </div>
+</header>
     <section class="page-hero">
         <h1>Terms & Policies</h1>
         <p>Last Updated: October 2023</p>
