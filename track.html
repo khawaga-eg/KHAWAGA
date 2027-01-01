@@ -293,7 +293,7 @@ body>header.scrolled img{transform:scale(.846)}
   <a href="index.html" class="brand-logo" aria-label="KHAWAGA home"><span class="brand-word">KHAWAGA</span></a>
   <div class="nav-actions">
     <a href="cart.html" class="icon-btn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count" id="nav-cart-count">0</span></a>
-    <div class="dropdown-wrapper"><button class="menu-toggle-btn" onclick="toggleDropdown()" aria-label="Toggle navigation menu">☰</button>
+    <div class="dropdown-wrapper"><button class="menu-toggle-btn" onclick="toggleDropdown()" aria-label="Toggle navigation menu"><svg class="ui-icon ui-menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
       <div class="dropdown-menu" id="dropdown-menu">
         <div class="dropdown-section"><div class="dropdown-title">Navigation</div><ul class="dropdown-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop All</a></li><li><a href="hoodies.html">Hoodies</a></li><li><a href="pants.html">Pants</a></li><li><a href="track.html">Track Order</a></li></ul></div>
         <div class="dropdown-section"><div class="dropdown-title">Support</div><ul class="dropdown-links"><li><a href="terms.html">Shipping Info</a></li><li><a href="terms.html">Returns</a></li></ul></div>
@@ -338,7 +338,7 @@ body>header.scrolled img{transform:scale(.846)}
 
             <h4 style="font-size: 0.9rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.5rem; letter-spacing: 1px; border-top: 1px solid var(--border); padding-top: 1.5rem;">Milestone Timeline</h4>
             <div class="timeline" id="timeline-container">
-                <div class="delivery-truck" id="truck-icon">🚚</div>
+                <div class="delivery-truck" id="truck-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8zM6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
             </div>
         </div>
 
@@ -359,7 +359,7 @@ body>header.scrolled img{transform:scale(.846)}
     <!-- OWNER ACCOUNT CHECK -->
     <div class="modal-overlay" id="passcode-modal">
         <div class="modal-card" style="max-width: 420px;">
-            <button class="modal-close" onclick="closePasscodeModal()">✕</button>
+            <button class="modal-close" onclick="closePasscodeModal()" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
             <h3>Owner Sign-In Required</h3>
             <p>The order dashboard is available only to the store owner account. Sign in with the authorized owner email, then return here.</p>
             <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
@@ -372,7 +372,7 @@ body>header.scrolled img{transform:scale(.846)}
     <!-- MASTER ADMIN DASHBOARD MODAL -->
     <div class="modal-overlay" id="admin-modal">
         <div class="modal-card" style="max-width: 650px; text-align: left;">
-            <button class="modal-close" onclick="closeAdminModal()">✕</button>
+            <button class="modal-close" onclick="closeAdminModal()" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
             <h3 style="text-align: center;">Live Order Control</h3>
             <p style="text-align: center;">Review customer orders from every device and update their statuses in real time.</p>
             <div id="admin-orders-list"></div>
@@ -382,7 +382,7 @@ body>header.scrolled img{transform:scale(.846)}
     <!-- FORGOT ORDER ID MODAL -->
     <div class="modal-overlay" id="forgot-modal">
         <div class="modal-card" style="max-width: 500px; text-align: left;">
-            <button class="modal-close" onclick="closeForgotModal()">✕</button>
+            <button class="modal-close" onclick="closeForgotModal()" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
             <h3 style="text-align: center;">Find Your Order ID</h3>
             <p style="text-align: center;">Re-enter your checkout details (Phone, Name, or Email).</p>
             <input type="text" id="forgot-query" class="input-field" placeholder="Enter phone, name, or email..." style="margin-bottom: 1rem;">
@@ -495,7 +495,7 @@ body>header.scrolled img{transform:scale(.846)}
             let stageReached = true;
             let activeStepIndex = 0;
 
-            timelineContainer.innerHTML = `<div class="delivery-truck" id="truck-icon">🚚</div>` + stages.map((s, idx) => {
+            timelineContainer.innerHTML = `<div class="delivery-truck" id="truck-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8zM6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>` + stages.map((s, idx) => {
                 let isCurrent = (order.status === s.key);
                 let cls = '';
                 if(isCurrent) { cls = 'active'; activeStepIndex = idx; stageReached = false; }
