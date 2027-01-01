@@ -21,3 +21,11 @@ body>header#main-header.scrolled{padding:.85rem clamp(1.2rem,5vw,3.5rem)}
 #main-header .dropdown-links a{color:#fff;text-decoration:none;font-size:.82rem;font-weight:500;text-transform:uppercase;letter-spacing:1.2px}
 #main-header .dropdown-links a:hover{color:var(--accent,#bfa15f)}
 @media(max-width:600px){body>header#main-header{padding:1rem 1.1rem}#main-header .nav-actions{gap:1.1rem}#main-header .brand-word{font-size:1.15rem}#main-header.scrolled .brand-word{font-size:1rem}}
+
+
+/* Device-independent vector icons: prevent platform emoji substitution. */
+.menu-toggle-btn .ui-menu-icon{display:block;width:23px;height:23px;max-width:none;flex:0 0 23px}
+.trust-icon svg{display:block;width:22px;height:22px;max-width:none;flex:0 0 22px}
+.delivery-truck svg{display:block;width:32px;height:32px;max-width:none}
+.modal-close svg{display:block;width:19px;height:19px;max-width:none}
+.mark svg{display:block;width:29px;height:29px;max-width:none}
