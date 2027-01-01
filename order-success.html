@@ -47,8 +47,22 @@ a{display:inline-block;background:#111;color:#fff;text-decoration:none;padding:1
 <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-messaging-compat.js"></script>
+<link rel="stylesheet" href="site-shell.css?v=1">
 </head>
 <body>
+<header id="main-header">
+  <div class="nav-left"></div>
+  <a href="index.html" class="brand-logo" aria-label="KHAWAGA home"><span class="brand-word">KHAWAGA</span></a>
+  <div class="nav-actions">
+    <a href="cart.html" class="icon-btn" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-count" id="nav-cart-count">0</span></a>
+    <div class="dropdown-wrapper"><button class="menu-toggle-btn" onclick="toggleDropdown()" aria-label="Toggle navigation menu">☰</button>
+      <div class="dropdown-menu" id="dropdown-menu">
+        <div class="dropdown-section"><div class="dropdown-title">Navigation</div><ul class="dropdown-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop All</a></li><li><a href="hoodies.html">Hoodies</a></li><li><a href="pants.html">Pants</a></li><li><a href="track.html">Track Order</a></li></ul></div>
+        <div class="dropdown-section"><div class="dropdown-title">Support</div><ul class="dropdown-links"><li><a href="terms.html">Shipping Info</a></li><li><a href="terms.html">Returns</a></li></ul></div>
+      </div>
+    </div>
+  </div>
+</header>
 <main class="card">
 <div class="brand">KHAWAGA</div>
 <div class="mark" aria-hidden="true">✓</div>
@@ -160,5 +174,6 @@ a{display:inline-block;background:#111;color:#fff;text-decoration:none;padding:1
  });
 })();
 </script>
+<script>function toggleDropdown(){const m=document.getElementById('dropdown-menu');if(m)m.classList.toggle('active')}function updateCartCount(){try{const c=JSON.parse(localStorage.getItem('kingCart'))||[];const e=document.getElementById('nav-cart-count');if(e)e.textContent=c.reduce((s,i)=>s+(i.qty||1),0)}catch(e){}}document.addEventListener('DOMContentLoaded',updateCartCount);document.addEventListener('click',e=>{const m=document.getElementById('dropdown-menu');if(m&&!e.target.closest('.dropdown-wrapper'))m.classList.remove('active')});</script>
 </body>
 </html>
